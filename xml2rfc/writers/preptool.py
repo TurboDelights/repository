@@ -206,6 +206,25 @@ class PrepToolWriter(BaseV3Writer):
             lines[i] = line
         e.text = '\n'.join(lines)
 
+    def refsort(self, element):
+        item = self.refname_mapping[element.get('anchor')].upper()
+        match_bcp = re.match(r"^BCP(\d+)$", item, re.IGNORECASE)
+        match_rfc = re.match(r"^RFC(\d+)$", item, re.IGNORECASE)
+        match_std = re.match(r"^STD(\d+)$", item, re.IGNORECASE)
+        if match_bcp:
+            return (1, int(match_bcp.group(1)), "")
+        elif item > "BCP" and item < "RFC":
+            return (2, item, "")
+        elif match_rfc:
+            return (3, int(match_rfc.group(1)), "")
+        elif item > "RFC" and item < "STD":
+            return (4, item, "")
+        elif match_std:
+            return (5, int(match_std.group(1)), "")
+        elif item > "STD":
+            return (6, item, "")
+        return (0, item, "")
+
     def prep(self):
         self._seen_slugs = set()  # Reset cache before prepping
         self.xinclude()
@@ -1256,7 +1275,7 @@ class PrepToolWriter(BaseV3Writer):
         sort_refs = (self.root.get('sortRefs', 'true') == 'true') and (self.root.get('symRefs', 'true') == 'true')
         if sort_refs:
             children = e.xpath('./reference') + e.xpath('./referencegroup')
-            children.sort(key=lambda x: self.refname_mapping[x.get('anchor')].upper() )
+            children.sort(key=self.refsort)
             for c in children:
                 e.remove(c)
             if len(e):
