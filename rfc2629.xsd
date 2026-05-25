@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- revised DTD for the RFC document series, draft of 2009-10-06 -->
+<!-- revised DTD for the RFC document series, draft of 2011-04-16 -->
 <!--
   Typical invocation:
       <!DOCTYPE rfc PUBLIC "-//IETF//DTD RFC 2629//EN"
@@ -96,6 +96,14 @@
           </xs:restriction>
         </xs:simpleType>
       </xs:attribute>
+      <xs:attribute name="consensus">
+        <xs:simpleType>
+          <xs:restriction base="xs:token">
+            <xs:enumeration value="no"/>
+            <xs:enumeration value="yes"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
       <xs:attribute name="seriesNo" type="NUMBER"/>
       <xs:attribute name="ipr">
         <xs:simpleType>
@@ -124,6 +132,8 @@
         <xs:simpleType>
           <xs:restriction base="xs:token">
             <xs:enumeration value="IETF"/>
+            <xs:enumeration value="IAB"/>
+            <xs:enumeration value="IRTF"/>
             <xs:enumeration value="independent"/>
           </xs:restriction>
         </xs:simpleType>
@@ -272,15 +282,6 @@
       </xs:attribute>
     </xs:complexType>
   </xs:element>
-  <!--
-    use of <appendix/> is deprecated...
-    <!ELEMENT appendix    ((t|figure|texttable|iref)*,appendix*)>
-    <!ATTLIST appendix
-              anchor      ID                 #IMPLIED
-              title       %ATEXT;            #REQUIRED
-              toc         (include|exclude|default)
-                                             "default">
-  -->
   <!-- use of <figure/> is deprecated... -->
   <xs:element name="t">
     <xs:complexType mixed="true">

@@ -1,5 +1,5 @@
 <!--
-  revised DTD for the RFC document series, draft of 2009-10-06
+  revised DTD for the RFC document series, draft of 2011-04-16
   -->
 
 
@@ -104,6 +104,7 @@
           updates     %NUMBERS;          ""
           category    (std|bcp|info|exp|historic)
                                          #IMPLIED
+          consensus   (no|yes)           #IMPLIED
           seriesNo    %NUMBER;           #IMPLIED
           ipr         (full2026|noDerivativeWorks2026|none
                       |full3667|noModification3667|noDerivatives3667
@@ -114,7 +115,7 @@
                                          #IMPLIED
           iprExtract  IDREF              #IMPLIED
           submissionType
-                      (IETF|independent) "IETF"
+                      (IETF|IAB|IRTF|independent) "IETF"
           docName     %ATEXT;            #IMPLIED
           xml:lang    %ATEXT;            "en">
 
@@ -190,15 +191,6 @@
           title       %ATEXT;            #REQUIRED
           toc         (include|exclude|default)
                                          "default">
-
-<!-- use of <appendix/> is deprecated...
-<!ELEMENT appendix    ((t|figure|texttable|iref)*,appendix*)>
-<!ATTLIST appendix
-          anchor      ID                 #IMPLIED
-          title       %ATEXT;            #REQUIRED
-          toc         (include|exclude|default)
-                                         "default">
-  -->
 
 <!-- use of <figure/> is deprecated... -->
 <!ELEMENT t           (%TEXT;|list|figure|xref|eref|iref|cref|spanx|vspace)*>

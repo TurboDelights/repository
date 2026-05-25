@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- revised DTD for the RFC document series, draft of 2009-10-06 -->
+<!-- revised DTD for the RFC document series, draft of 2011-04-16 -->
 <!--
   Typical invocation:
       <!DOCTYPE rfc PUBLIC "-//IETF//DTD RFC 2629//EN"
@@ -118,6 +118,14 @@
       </attribute>
     </optional>
     <optional>
+      <attribute name="consensus">
+        <choice>
+          <value>no</value>
+          <value>yes</value>
+        </choice>
+      </attribute>
+    </optional>
+    <optional>
       <attribute name="seriesNo">
         <ref name="NUMBER"/>
       </attribute>
@@ -153,6 +161,8 @@
       <attribute name="submissionType" a:defaultValue="IETF">
         <choice>
           <value>IETF</value>
+          <value>IAB</value>
+          <value>IRTF</value>
           <value>independent</value>
         </choice>
       </attribute>
@@ -215,7 +225,7 @@
     <element name="author">
       <ref name="attlist.author"/>
       <optional>
-      <ref name="organization"/>
+        <ref name="organization"/>
       </optional>
       <optional>
         <ref name="address"/>
@@ -509,15 +519,6 @@
       </attribute>
     </optional>
   </define>
-  <!--
-    use of <appendix/> is deprecated...
-    <!ELEMENT appendix    ((t|figure|texttable|iref)*,appendix*)>
-    <!ATTLIST appendix
-              anchor      ID                 #IMPLIED
-              title       %ATEXT;            #REQUIRED
-              toc         (include|exclude|default)
-                                             "default">
-  -->
   <!-- use of <figure/> is deprecated... -->
   <define name="t">
     <element name="t">

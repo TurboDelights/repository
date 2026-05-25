@@ -1,4 +1,4 @@
-# revised DTD for the RFC document series, draft of 2009-10-06
+# revised DTD for the RFC document series, draft of 2011-04-16
 
 # Typical invocation:
 #     <!DOCTYPE rfc PUBLIC "-//IETF//DTD RFC 2629//EN"
@@ -66,6 +66,7 @@ attlist.rfc &=
   [ a:defaultValue = "" ] attribute obsoletes { NUMBERS }?,
   [ a:defaultValue = "" ] attribute updates { NUMBERS }?,
   attribute category { "std" | "bcp" | "info" | "exp" | "historic" }?,
+  attribute consensus { "no" | "yes" }?,
   attribute seriesNo { NUMBER }?,
   attribute ipr {
     "full2026"
@@ -87,7 +88,7 @@ attlist.rfc &=
   }?,
   attribute iprExtract { xsd:IDREF }?,
   [ a:defaultValue = "IETF" ]
-  attribute submissionType { "IETF" | "independent" }?,
+  attribute submissionType { "IETF" | "IAB" | "IRTF" | "independent" }?,
   attribute docName { ATEXT }?,
   [ a:defaultValue = "en" ] attribute xml:lang { ATEXT }?
 # Front matter
@@ -174,14 +175,6 @@ attlist.section &=
   attribute title { ATEXT },
   [ a:defaultValue = "default" ]
   attribute toc { "include" | "exclude" | "default" }?
-# use of <appendix/> is deprecated...
-# <!ELEMENT appendix    ((t|figure|texttable|iref)*,appendix*)>
-# <!ATTLIST appendix
-#           anchor      ID                 #IMPLIED
-#           title       %ATEXT;            #REQUIRED
-#           toc         (include|exclude|default)
-#                                          "default">
-
 # use of <figure/> is deprecated...
 t =
   element t {
